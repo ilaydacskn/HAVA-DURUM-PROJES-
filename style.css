@@ -1,0 +1,201 @@
+* {
+  box-sizing: border-box;
+  margin: 20px;
+  padding: 6px;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #0d1b2a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 90vh;
+  padding: 40px 20px;
+  color: #fff;
+}
+
+.container {
+  display: flex;
+  flex-direction: row;
+  max-width: 800px;
+  width: 90%;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(14px);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.sidebar {
+  background-color: rgba(13, 59, 102, 0.95);
+  color: white;
+  padding: 40px;
+  flex: 1.4;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sidebar h1 {
+  font-size: 36px;
+  margin-bottom: 30px;
+}
+
+.city-input {
+  display: flex;
+  margin-bottom: 30px;
+}
+
+.city-input input {
+  flex: 1;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 8px 0 0 8px;
+  font-size: 24px;
+}
+
+.city-input button {
+  padding: 12px 20px;
+  background-color: #ff6f61;
+  border: none;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 0 8px 8px 0;
+  transition: background 0.3s;
+}
+
+.city-input button:hover {
+  background-color: #f5543d;
+}
+
+.nav-buttons {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 12px;
+  justify-content: center;
+    overflow-x: auto;
+  
+}
+
+.nav-buttons button {
+  background-color: white;
+  color: #0d3b66;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  flex: 1;
+}
+
+.nav-buttons button:hover {
+  background-color: #ff6f61;
+  color: white;
+}
+
+.weather-area {
+  flex: 0.9;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 15px;
+  padding: 20px;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.card h2 {
+  font-size: 36px;
+  color: #0d3b66;
+}
+
+.card img,
+.weather-icon img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  display: block;
+  margin: 15px auto;
+}
+
+
+
+.card p {
+  font-size: 18px;
+  margin: 8px 0;
+}
+
+.weather-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100px;
+}
+
+.weather-icon img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  display: block;
+}
+
+.card.sunny {
+  background: linear-gradient(135deg, #ffe259, #ffa751);
+  color: #333;
+}
+
+.card.rainy {
+  background: linear-gradient(135deg, #bdc3c7, #2c3e50);
+  color: #fff;
+}
+
+.card.cloudy {
+  background: linear-gradient(135deg, #d7d2cc, #304352);
+  color: #fff;
+}
+
+.card.snowy {
+  background: linear-gradient(135deg, #e0eafc, #cfdef3);
+  color: #333;
+}
+
+.card.foggy {
+  background: linear-gradient(135deg, #d3cce3, #e9e4f0);
+  color: #333;
+}
+
+.card.stormy {
+  background: linear-gradient(135deg, #1e130c, #9a8478);
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .sidebar,
+  .weather-area {
+    padding: 30px 20px;
+  }
+
+  .card {
+    max-width: 200%;
+  }
+
+  .card img {
+    width: 50px;
+    height: 50px;
+    
+  }
+}

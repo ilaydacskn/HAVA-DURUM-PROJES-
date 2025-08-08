@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="style.css">
+  <title>7 Günlük Hava Durumu</title>
+  <style>
+    
+
+    .container {
+      display: flex;
+      background: #132743;
+      border-radius: 25px;
+      padding: 35px;
+      gap: 20px;
+    }
+
+    .left {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .left h2 {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      font-size: 16px;
+    }
+
+    .getir-btn {
+      background-color: #ff4d4d;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+      font-weight: bold;
+      color: #ff4d4d;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .right {
+      background-color: white;
+      color: #0d1b2a;
+      border-radius: 30px;
+      padding: 80px;
+      width: 790px;
+      text-align: center;
+    }
+
+    .weather-icon img{
+      height: 150px !important;
+      width: 150px !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left">
+      <h2>7 Günlük Hava Durumu</h2>
+      <input type="text" placeholder="Şehir giriniz (örn: ankara)" />
+      <button class="getir-btn">Getir</button>
+      <div class="nav-buttons">
+        <span id="prev">— Önceki</span>
+        <span id="next">Sonraki —</span>
+      </div>
+    </div>
+    <div class="right" id="weather-box">
+      <p>Şehir seçiniz</p>
+    </div>
+  </div>
+
+  <script>
+    const apiKey = '1P7pbvlMHX8JIR88IF1wAv:4DDAdhnOmIuACkim473NfE'; 
+    let havaDurumu = [];
+    let günIndex = 0;
+
+    const input = document.querySelector('input');
+    const getirBtn = document.querySelector('.getir-btn');
+    const rightBox = document.getElementById('weather-box');
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
+
+    function gösterVeri(veri) {
+  const gun = veri[günIndex];
+  rightBox.innerHTML = `
+    <h3>${gun.date} - ${gun.day}</h3>
+    <div class="weather-icon">
+      <img src="${gun.icon}" alt="${gun.description}" />
+    </div>
+    <p>${gun.description}</p>
+    <p>Anlık: ${gun.degree}°C</p>
+    <p>Min: ${gun.min}°C</p>
+    <p>Max: ${gun.max}°C</p>
+    <p>Nem: ${gun.humidity}%</p>
+    <p>Gece: ${gun.night}°C</p>
+  `;
+}
+
+
+    getirBtn.addEventListener('click', async () => {
+      const sehir = input.value.trim();
+      if (!sehir) {
+        alert("Lütfen bir şehir girin.");
+        return;
+      }
+
+      try {
+        const response = await fetch(`https://api.collectapi.com/weather/getWeather?data.lang=tr&data.city=${encodeURIComponent(sehir)}`, {
+        method: "GET",
+        headers: {
+          "authorization": `apikey ${apiKey}`,
+          "content-type": "application/json"
+        }
+      });
+      const data = await response.json();
+
+
+
+        if (data && data.result && Array.isArray(data.result)) {
+            havaDurumu = data.result;
+            günIndex = 0;
+            gösterVeri(havaDurumu);
+          } else {
+            rightBox.innerHTML = `<p>Veri bulunamadı!</p>`;
+          }
+
+      } catch (error) {
+        rightBox.innerHTML = `<p>Hata oluştu!</p>`;
+        console.error(error);
+      }
+    });
+
+    prevBtn.addEventListener('click', () => {
+      if (havaDurumu.length && günIndex > 0) {
+        günIndex--;
+        gösterVeri(havaDurumu);
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (havaDurumu.length && günIndex < havaDurumu.length - 1) {
+        günIndex++;
+        gösterVeri(havaDurumu);
+      }
+    });
+  </script>
+</body>
+</html>
